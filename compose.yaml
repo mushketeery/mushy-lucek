@@ -17,7 +17,7 @@ services:
       - .:/usr/share/caddy
       - ./Caddyfile:/etc/caddy/Caddyfile
     healthcheck:
-      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:3621/"]
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:3621/"]
       interval: 30s
       timeout: 5s
       retries: 3
